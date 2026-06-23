@@ -26,6 +26,102 @@ Two environments were created to simulate real-world deployment separation:
 
 ---
 
+## 🧭 Azure Resource Hierarchy Diagram
+
+The architecture follows Azure’s hierarchical structure:
+
+Subscription
+│
+├── Resource Group (Dev)
+│ ├── Virtual Network
+│ ├── Subnet
+│ ├── Network Security Group
+│ ├── Storage Account
+│ └── Virtual Machine
+│
+└── Resource Group (Prod)
+├── Virtual Network
+├── Subnet
+├── Network Security Group
+├── Storage Account
+└── Virtual Machine
+
+### Explanation
+
+This hierarchy ensures:
+- Clear separation between Dev and Prod environments
+- Centralized billing under a single subscription
+- Independent lifecycle management per resource group
+- Easier governance and cost tracking
+
+## 🧭 Azure Hierarchy Diagram
+
+Tenant
+│
+└── Management Group (optional in this project)
+    │
+    └── Subscription
+        │
+        ├── Resource Group (Dev)
+        ├── Resource Group (Prod)
+        ├── Resource Group (Staging)
+        └── Resource Group (Shared Services)
+
+## 📜 Azure Policy for Governance Enforcement
+
+Azure Policy is used to enforce rules and ensure consistency across resources in a subscription.
+
+---
+
+## 🎯 Purpose of Azure Policy in this project
+
+Azure Policy helps to:
+- Enforce naming conventions
+- Ensure required tags exist
+- Prevent non-compliant resource creation
+- Maintain governance at scale
+
+---
+
+## 🧪 Example Policies That Can Be Applied
+
+### 1. Require Tags Policy
+Ensures all resources must have:
+- environment
+- owner
+- project
+- costCenter
+
+---
+
+### 2. Enforce Naming Convention Policy
+Ensures resource names follow pattern:
+
+
+<resource>-webapp-<env>-<region>-<number>
+
+
+---
+
+### 3. Allowed Locations Policy
+Restricts deployment to approved regions such as:
+- East US
+- West Europe
+
+---
+
+## 🧠 Why Azure Policy Matters
+
+Without policies:
+- Resources can be inconsistent
+- Cost tracking becomes difficult
+- Governance breaks in multi-team environments
+
+With policies:
+- Cloud environment becomes standardized
+- Compliance is enforced automatically
+- Scaling becomes safer and predictable
+
 ### 🚀 Production Environment
 - Resource Group: rg-webapp-prod-eastus
 - Region: East US
