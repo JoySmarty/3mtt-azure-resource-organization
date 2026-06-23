@@ -1,2 +1,138 @@
 # 3mtt-azure-resource-organization
 azure resource organization
+
+# Azure Resource Organization and Governance Project
+
+## 📌 Project Overview
+
+This project demonstrates the principles of cloud governance, resource organization, and access control in Microsoft Azure. It focuses on how Subscriptions, Resource Groups, naming conventions, tagging strategies, and RBAC can be used to build scalable and manageable cloud environments.
+
+The goal is to simulate a real-world multi-environment architecture (Development and Production) using Azure best practices.
+
+---
+
+## 🏗️ Architecture Design
+
+Two environments were created to simulate real-world deployment separation:
+
+### 🧪 Development Environment
+- Resource Group: rg-webapp-dev-eastus
+- Region: East US
+- Resources:
+  - Virtual Network (vnet-webapp-dev-eastus)
+  - Network Security Group (nsg-webapp-dev)
+  - Storage Account (stwebappdeveastus01)
+  - Virtual Machine (vm-webapp-dev-eastus-01)
+
+---
+
+### 🚀 Production Environment
+- Resource Group: rg-webapp-prod-eastus
+- Region: East US
+- Resources:
+  - Virtual Network (vnet-webapp-prod-eastus)
+  - Network Security Group (nsg-webapp-prod)
+  - Storage Account (stwebappprodeastus01)
+  - Virtual Machine (vm-webapp-prod-eastus-01)
+
+---
+
+## 💻 Compute Resources
+
+- Development VM: vm-webapp-dev-eastus-01
+- Production VM: vm-webapp-prod-eastus-01
+
+Both VMs were created using standard Azure configurations for testing resource deployment and governance structure.
+
+---
+
+## 💾 Storage Resources
+
+- Development Storage: stwebappdeveastus01
+- Production Storage: stwebappprodeastus01
+
+Storage accounts were used to demonstrate resource grouping and environment isolation.
+
+---
+
+## 🌐 Networking
+
+Each environment includes:
+- Virtual Network (VNet)
+- Subnet configuration
+- Network Security Group (NSG)
+
+### NSG Rules Implemented
+- Allow SSH (port 22) for Linux VM access
+- Allow HTTP (80)
+- Allow HTTPS (443)
+
+---
+
+## 🏷️ Tagging Strategy
+
+A consistent tagging strategy was applied across all resources:
+
+| Key         | Dev Value   | Prod Value   |
+|-------------|------------|-------------|
+| environment | development | production  |
+| owner       | dev-team   | prod-team   |
+| project     | webapp     | webapp      |
+| costCenter  | teamA      | teamB       |
+
+Tags were applied to:
+- Resource Groups
+- Virtual Machines
+- Storage Accounts
+- Networking resources
+
+---
+
+## 🔐 RBAC Implementation
+
+### Subscription Level Access
+- Role: Owner
+- Scope: Subscription (inherited)
+
+### Resource Group Level
+- Attempted Role: Reader
+- Scope: rg-webapp-prod-eastus
+- No additional users were available for assignment
+- Access remained inherited from subscription Owner role
+
+---
+
+## 📸 Evidence
+
+The `/screenshots` folder contains proof of:
+- Resource group creation
+- Virtual network configuration
+- NSG rules
+- Storage accounts
+- Virtual machines
+- Tagging configuration
+- RBAC settings
+
+---
+
+## 💰 Cost Awareness
+
+All resources were deleted after validation to avoid unnecessary costs.
+
+---
+
+## 🧠 Key Learnings
+
+- Azure resource organization improves scalability and governance
+- Naming conventions are critical for clarity in cloud environments
+- Tags enable cost tracking and accountability
+- RBAC enforces security and access control boundaries
+- Resource groups are fundamental units of lifecycle management
+
+---
+
+## 🚀 Conclusion
+
+This project demonstrates how to design a structured and governed Azure environment using best practices in naming, tagging, networking, and access control.
+
+It simulates a real-world DevOps/cloud engineering setup with proper separation of environments and resource lifecycle management.
